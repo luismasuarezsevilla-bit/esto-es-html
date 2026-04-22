@@ -1,271 +1,121 @@
-body{
-font-family:Arial;
-background:#040407;
-color:white;
+*{
 margin:0;
 padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
 }
 
-.conocer {
-    background: rgba(255, 255, 255, 0.132);
-    padding: 10%;
-    border-radius: 12px;
-}
-
-h1 {
-    color: #00c6ff;
-    font-family: cursive;
-    
-}
-
-.arriba {
-    margin-top: -50px;
-}
-
-.logo2 {
-    margin-left: 700px;
-    margin-top: -100px
-
-    
-}
-
-
-
-header{
-text-align:center;
-padding:40px;
-background:linear-gradient(90deg,#00f7ff,#ff00f7);
-}
-
-
-
-header h1{
-font-size:40px;
-}
-
-section{
-padding:40px;
-max-width:1000px;
-margin:auto;
-}
-
-
-h2{
-margin-bottom:20px;
-color:#08dbe2;
-}
-
-/* PROYECTOS */
-
-.cards{
+/*color cuerpo*/
+body{
+height:100vh;
+background:#050816;
+overflow:hidden;
 display:flex;
-gap:20px;
-flex-wrap:wrap;
+justify-content:center;
+align-items:center;
+color:white;
 }
 
-.card{
-background:#111;
-padding:20px;
-border-radius:10px;
-flex:1;
+/* TEXTO */
+
+.contenido{
+position:absolute;
+text-align:center;
+z-index:10;
+}
+
+.contenido h1{
+font-size:90px;
+letter-spacing:5px;
+text-transform:uppercase;
+background:linear-gradient(90deg,#00f7ff,#ff00f7);
+-webkit-background-clip:text;
+color:transparent;
+text-shadow:
+0 0 20px rgba(0,255,255,0.8),
+0 0 40px rgba(255,0,255,0.7);
+}
+
+.contenido p{
+margin-top:10px;
+font-size:20px;
+opacity:0.8;
+}
+
+button{
+margin-top:20px;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#00f7ff,#ff00f7);
+color:white;
+font-size:16px;
+cursor:pointer;
 transition:0.3s;
 }
 
-.card:hover{
-transform:translateY(-10px);
-background:#1a1a1a;
+button:hover{
+transform:scale(1.1);
 }
 
-/* FORMULARIO */
+/* FONDO 3D */
 
-form{
-display:flex;
-flex-direction:column;
-gap:10px;
-max-width:400px;
+.background{
+position:absolute;
+width:100%;
+height:100%;
+perspective:1000px;
 }
 
-input, textarea{
-padding:10px;
-border:none;
-border-radius:5px;
+.cube{
+position:absolute;
+width:60px;
+height:60px;
+background:rgba(0,255,255,0.3);
+border:2px solid rgba(255,255,255,0.5);
+transform-style:preserve-3d;
+animation:rotar 10s infinite linear;
 }
 
-.enviar{
-background:#cae0e0;
-border:none;
-padding:10px;
-border-radius:20px;
-cursor:pointer;
-font-weight: bold;
-font-size: 17px;
-position: relative;
-
+.cube:nth-child(1){
+top:20%;
+left:10%;
+animation-duration:12s;
 }
 
-.enviar:hover{
-background:#e837e5;
-color:rgb(172, 10, 10);
-
+.cube:nth-child(2){
+top:70%;
+left:20%;
+animation-duration:15s;
 }
 
-/*decoracion del encabezado*/
-
-header  {
-    background: black;
-    cursor: pointer;
-    border: none;
-    padding: 16px 32px;
-    color: #fff;
-    font-size: 20px;
-    font-weight: bold;
-    position: relative;
-    border-radius: 12px;
+.cube:nth-child(3){
+top:40%;
+left:80%;
+animation-duration:18s;
 }
 
-header::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-        45deg,
-        red, blue, deeppink, blue,
-         red, deeppink, blue
-    );
-    background-size: 800%;
-    border-radius: 10px;
-    filter: blur(100px);
-    animation: glowing 20s linear infinite;
+.cube:nth-child(4){
+top:80%;
+left:70%;
+animation-duration:20s;
+}
+/*------------------------*/
+/*para rotar la animacion*/
+/*----------------------*/
+@keyframes rotar{
+
+0%{
+transform:rotateX(0deg) rotateY(0deg) translateZ(0);
 }
 
-
-@keyframes glowing {
-    0%{
-        background-position: 0 0;
-    }
-
-    50% {
-        background-position: 400% 0;
-    }
-
-    100% {
-        background-position: 0 0;
-    }
+50%{
+transform:rotateX(180deg) rotateY(180deg) translateZ(200px);
 }
 
-/* para quitar la decoracion del link*/
-.link {
-    text-decoration: none;
-   
+100%{
+transform:rotateX(360deg) rotateY(360deg) translateZ(0);
 }
 
-nav {
-    background: #111;
-    padding: 15px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-radius: 10px;
-    
-   
-    animation: glowing 20s linear infinite;
 }
-.logo{
-    color: #fff;
-    font-size: 22px;
-    font-weight: bold;
-}
-
-.menu {
-    list-style: none;
-    display: flex;
-    gap: 25px;
-    
-}
-
-.menu li a {
-    text-decoration: none;
-    color: #ddd;
-    font-size: 16px;
-    position: relative;
-    transition: 0.3s;
-   
-   
-}
-
-.menu li a::after {
-    content: "";
-    width: 0%;
-    height: 2px;
-    background: #00c6ff;
-    position: absolute;
-    left: 0;
-    bottom: -5px;
-    transition: 0.3s;
-}
-.menu li a:hover {
-    color: #fff;
-}
-
-menu li a:hover::after {
-    width: 100%;
-}
-
-
-/* Contenedor */
-.container h2 {
-  margin-bottom: 15px;
-}
-
-/* Slider horizontal */
-.slider {
-  display: flex;
-  gap: 15px;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  padding-bottom: 10px;
-}
-
-/* Ocultar scroll */
-.slider::-webkit-scrollbar {
-  display: none;
-}
-
-/* Tarjetas */
-.card {
-  min-width: 250px;
-  height: 150px;
-  border-radius: 10px;
-  overflow: hidden;
-  transition: transform 0.4s ease, box-shadow 0.4s;
-  cursor: pointer;
-}
-
-/* Imagen */
-.card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Hover PRO */
-.card:hover {
-  transform: scale(1.2);
-  z-index: 10;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.8);
-}
-
-/* Efecto de opacidad en los demás */
-.slider:hover .card {
-  opacity: 0.5;
-}
-
-.slider .card:hover {
-  opacity: 1;
-}
-
 
